@@ -1,0 +1,112 @@
+/* Full-page location overlay */
+.location-card-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Permission card */
+.location-permission-card {
+  width: 100%;
+  height: 400px;
+  max-width: 480px;
+  background: #ffffff;
+  padding: 14px 24px 32px;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.12);
+  animation: slideUpLocation 0.45s ease-out;
+}
+
+.location-card-handle {
+  width: 40px;
+  height: 5px;
+  background: #d5ddd8;
+  border-radius: 10px;
+  margin: 0 auto 22px;
+}
+
+.location-card-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 16px;
+  border-radius: 18px;
+  background: #e3f6ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+}
+
+.location-permission-card h3 {
+  color: #064e2b;
+  font-size: 21px;
+  margin: 0 0 10px;
+}
+
+.location-permission-card p {
+  color: #64736a;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.allow-location-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #12904a;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.allow-location-btn:hover {
+  background: #0a5f35;
+}
+
+.allow-location-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.skip-location-btn {
+  margin-top: 14px;
+  border: none;
+  background: transparent;
+  color: #64736a;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.location-permission-card .location-error {
+  color: #c62828;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+@keyframes slideUpLocation {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(50%);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .location-permission-card {
+    max-width: 100%;
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+  }
+}

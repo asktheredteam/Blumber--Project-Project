@@ -4,10 +4,9 @@ import InputField from "../../../components/shared/InputField.jsx";
 import SocialButton from "../../../components/shared/SocialButton.jsx";
 import logoImg from "../../../assets/Applogo.jpeg";
 import "../../../styles/auth/LoginForm.css";
-
-const DEV_SESSION_KEY = "ghrems-dev-session";
-
 import { Link } from "react-router-dom";
+import LoadingSpinner from "../../../components/shared/LoadingSpinner.jsx";
+const DEV_SESSION_KEY = "ghrems-dev-session";
 
 function LoginForm() {
   const [email, setEmail] = useState("");
@@ -26,7 +25,7 @@ function LoginForm() {
     const destination = location.state?.from;
     const returnPath = destination
       ? `${destination.pathname}${destination.search || ""}${destination.hash || ""}`
-      : "/";
+      : "/landing";
     navigate(returnPath, { replace: true });
   };
 
@@ -119,6 +118,11 @@ function LoginForm() {
   return (
     <div className="login-page-wrapper">
       <div className="login-card">
+        {loading && (
+          <div className="login-loading-overlay">
+            <LoadingSpinner />
+          </div>
+        )}
         <div className="card-header">
           <div className="login-logo">
             <Link to="/">
@@ -175,7 +179,7 @@ function LoginForm() {
               <span>Log In &rarr;</span>
             )}
           </button>
-          <Link to="/rent" className="dev-preview-link">
+          <Link to="/landing" className="dev-preview-link">
             {isDevelopment && (
               <button
                 className="dev-preview-btn"

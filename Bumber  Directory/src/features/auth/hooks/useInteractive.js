@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function useInteractive() {
   const [formData, setFormData] = useState({
@@ -10,6 +11,7 @@ export default function useInteractive() {
     confirmPassword: "",
   });
 
+  const navigate = useNavigate();
   const [error, setError] = useState({});
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -148,7 +150,22 @@ export default function useInteractive() {
         return;
       }
 
-      console.log("Registration successful!");
+     console.log("Registration successful!");
+
+// Getting the acces token return by backen
+const accessToken = data.access;
+
+// Save the access token
+if (!accessToken) {
+  setError({
+    server: "Registration succeeded, but no access token was returned.",
+  });
+  return;
+}
+
+localStorage.setItem("accessToken", accessToken);
+// Taking the you the Landing page
+navigate("/landing", { replace: true });
     } catch (error) {
       console.log("Request failed:", error);
 

@@ -1,7 +1,9 @@
 import useInteractive from "../hooks/useInteractive.js";
-import { useRef } from "react";
+import { useRef, useSate } from "react";
+import Landing from "../../../LandingPage/Landing.jsx";
 import LoadingSpinner from "../../../components/shared/LoadingSpinner.jsx";
 import "../../../styles/auth/SignUp.css";
+import { Link } from "react-router-dom";
 import {
   LuUser,
   LuMail,
@@ -34,7 +36,11 @@ function FormSU() {
 
   return (
     <form onSubmit={formSubmit} className="signup-form">
-      {/* Full Name */}
+      {isLoading && (
+        <div className="signup-loading-overlay">
+          <LoadingSpinner />
+        </div>
+      )}
       <div className="field-group">
         <div className="field">
           <LuUser
@@ -188,7 +194,7 @@ function FormSU() {
 
       {/* Submit */}
       <button type="submit" disabled={isLoading} className="btn-primary">
-        {isLoading ? <LoadingSpinner /> : "Sign Up"}
+        Sign Up
         <LuArrowRight />
       </button>
 

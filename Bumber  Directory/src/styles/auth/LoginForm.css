@@ -4,6 +4,18 @@
   margin-bottom: 1rem;
 }
 
+login-loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-radius: inherit;
+}
 .login-logo img {
   width: 120px;
   height: auto;
