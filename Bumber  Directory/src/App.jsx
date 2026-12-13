@@ -11,6 +11,7 @@ import Landing from "./LandingPage/Landing.jsx";
 import { Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { LocationProvider } from "./LandingPage/LocationContext.jsx";
+import ProfileProvider from "./LandingPage/ProfileFolder/ProfileContext.jsx";
 
 const DEV_SESSION_KEY = "ghrems-dev-session";
 
@@ -40,67 +41,70 @@ function App() {
 
   return (
     <>
-      <LocationProvider>
+      <ProfileProvider>
         {" "}
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/signup" element={<SignUp />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          {/*Landing Page routing */}
-          <Route
-            path="/landing"
-            element={
-              <RequireLogin>
-                <Landing />
-              </RequireLogin>
-            }
-          />
+        <LocationProvider>
+          {" "}
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/signup" element={<SignUp />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            {/*Landing Page routing */}
+            <Route
+              path="/landing"
+              element={
+                <RequireLogin>
+                  <Landing />
+                </RequireLogin>
+              }
+            />
 
-          <Route
-            path="/rent"
-            element={
-              <RequireLogin>
-                <RentPage />
-              </RequireLogin>
-            }
-          />
+            <Route
+              path="/rent"
+              element={
+                <RequireLogin>
+                  <RentPage />
+                </RequireLogin>
+              }
+            />
 
-          {/* Dashboard routes */}
-          <Route
-            path="/dashboard/search"
-            element={
-              <RequireLogin>
-                <SearchPage />
-              </RequireLogin>
-            }
-          />
-          <Route
-            path="/dashboard/property/:id"
-            element={
-              <RequireLogin>
-                <PropertyDetail />
-              </RequireLogin>
-            }
-          />
-          <Route
-            path="/dashboard/saved"
-            element={
-              <RequireLogin>
-                <SavedProperties />
-              </RequireLogin>
-            }
-          />
-          <Route
-            path="/dashboard/messages"
-            element={
-              <RequireLogin>
-                <MessagesPage />
-              </RequireLogin>
-            }
-          />
-        </Routes>
-      </LocationProvider>
+            {/* Dashboard routes */}
+            <Route
+              path="/dashboard/search"
+              element={
+                <RequireLogin>
+                  <SearchPage />
+                </RequireLogin>
+              }
+            />
+            <Route
+              path="/dashboard/property/:id"
+              element={
+                <RequireLogin>
+                  <PropertyDetail />
+                </RequireLogin>
+              }
+            />
+            <Route
+              path="/dashboard/saved"
+              element={
+                <RequireLogin>
+                  <SavedProperties />
+                </RequireLogin>
+              }
+            />
+            <Route
+              path="/dashboard/messages"
+              element={
+                <RequireLogin>
+                  <MessagesPage />
+                </RequireLogin>
+              }
+            />
+          </Routes>
+        </LocationProvider>
+      </ProfileProvider>
     </>
   );
 }

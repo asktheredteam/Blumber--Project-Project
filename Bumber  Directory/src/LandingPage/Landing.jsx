@@ -6,11 +6,12 @@ import LocationPermissionCard from "./LocationAccessCard";
 import logo from "../assets/WhiteLogo.svg";
 import "./LandingStyle/LandingAction.css";
 import dummyProperties from "../data/dummyProperties";
+import { FaBell } from "react-icons/fa";
 
 function Landing() {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
 
-  // This is where I receive thge smae information from the Profile Component
+  // This is where I receive the same information from the Profile Component
   const [userProfile, setUserProfile] = useState(null);
   const [activeNav, setActiveNav] = useState("home");
   const [searchQuery, setSearchQuery] = useState("");
@@ -70,63 +71,66 @@ function Landing() {
   }, []);
 
   return (
-    <section className="LandingStyle" aria-label="Explore">
-      <div className="brand">
-        <div className="Logo-container">
-          <img src={logo} alt="BisaJo" className="brand-logo" />
-        </div>
+    <>
+      <div className="location-card-container">
+        <LocationPermissionCard />
+        <section className="LandingStyle" aria-label="Explore">
+          <div className="brand">
+            <div className="Logo-container">
+              <img src={logo} alt="BisaJo" className="brand-logo" />
+            </div>
+          </div>
+
+          <header className="topbar">
+            <button
+              className="topbar-bell"
+              type="button"
+              aria-label="Notifications"
+            >
+              <FaBell />
+              <span className="badge">2</span>
+            </button>
+
+            <button
+              className="topbar-avatar"
+              type="button"
+              aria-label="Open profile"
+              onClick={handleOpenProfile}
+            >
+              {initials || "My Profile"}
+            </button>
+          </header>
+
+          <Profile
+            isOpen={isProfileOpen}
+            onClose={handleCloseProfile}
+            onProfileLoaded={setUserProfile}
+          />
+
+          <div className="mapdiv">
+            <PropertyMap properties={dummyProperties} query={searchQuery} />
+
+            <div className="city-card">
+              <strong>Accra</strong>
+              <small>Greater Accra Region</small>
+              <p>Discover your city with BisaJo</p>
+            </div>
+          </div>
+
+          <LandingActions
+            isExpanded={isExpanded}
+            isProfileOpen={isProfileOpen}
+            activeNav={activeNav}
+            setActiveNav={setActiveNav}
+            onTogglePanel={togglePanel}
+            onSearch={handleSearch}
+            onSearchTyping={handleSearchTyping}
+            onAction={handleAction}
+            onNavigate={handleNavigate}
+          />
+        </section>
       </div>
-
-      <header className="topbar">
-        <button
-          className="topbar-bell"
-          type="button"
-          aria-label="Notifications"
-        >
-          🔔
-          <span className="badge">2</span>
-        </button>
-
-        <button
-          className="topbar-avatar"
-          type="button"
-          aria-label="Open profile"
-          onClick={handleOpenProfile}
-        >
-          {initials || "My Profile"}
-        </button>
-      </header>
-
-      <Profile
-        isOpen={isProfileOpen}
-        onClose={handleCloseProfile}
-        onProfileLoaded={setUserProfile}
-      />
-
-      <div className="mapdiv">
-        <PropertyMap properties={dummyProperties} query={searchQuery} />
-
-        <div className="city-card">
-          <strong>Accra</strong>
-          <small>Greater Accra Region</small>
-          <p>Discover your city with BisaJo</p>
-        </div>
-      </div>
-
-      <LocationPermissionCard />
-
-      <LandingActions
-        isExpanded={isExpanded}
-        isProfileOpen={isProfileOpen}
-        activeNav={activeNav}
-        setActiveNav={setActiveNav}
-        onTogglePanel={togglePanel}
-        onSearch={handleSearch}
-        onSearchTyping={handleSearchTyping}
-        onAction={handleAction}
-        onNavigate={handleNavigate}
-      />
-    </section>
+    </>
   );
 }
 

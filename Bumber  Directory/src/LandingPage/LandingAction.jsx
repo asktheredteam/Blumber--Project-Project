@@ -1,11 +1,21 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import Growicon from "./asset/GrowIcon.png";
-import Rentingicon from "./asset/RentingIcon.png";
+import Advert from "./asset/Advertise.png";
+import Renting from "./asset/Renting.png";
 import Rideicon from "./asset/RideIcon.png";
 import LocalServices from "./asset/LocalServices.webp";
-import { FaHome, FaBars, FaRocketchat, FaUser, FaSearch } from "react-icons/fa";
+import {
+  FaHome,
+  FaBars,
+  FaRocketchat,
+  FaUser,
+  FaSearch,
+  FaCar,
+  FaKey,
+} from "react-icons/fa";
+import { IoMegaphoneOutline } from "react-icons/io5";
 import SearchBar from "../features/rent/components/SearchBar";
+
 const STORAGE_KEY = "userSearchHistory";
 const MAX_HISTORY = 30;
 
@@ -14,7 +24,7 @@ const ACTIONS = [
     id: "Rent",
     label: "Rent",
     description: "Find and rent houses near you.",
-    icon: Rentingicon,
+    icon: Renting,
     path: "/rent",
   },
   {
@@ -35,7 +45,7 @@ const ACTIONS = [
     id: "Advertise",
     label: "Advertise",
     description: "Grow your business with BisaJo.",
-    icon: Growicon,
+    icon: Advert,
     path: "/advertise",
   },
 ];
@@ -52,6 +62,9 @@ const NAV_ITEMS = [
   },
 
   { id: "account", label: "Account", icon: <FaUser /> },
+  { id: "landlord ", label: "Register As Landlord", icon: <FaKey /> },
+  { id: "driver", label: "Register As Driver", icon: <FaCar /> },
+  { id: "advertise", label: "Advertise", icon: <IoMegaphoneOutline /> },
 ];
 
 const loadHistory = () => {
@@ -76,11 +89,9 @@ const LandingActions = ({
 }) => {
   const navigate = useNavigate();
   const location = useLocation();
-
   const [search, setSearch] = useState("");
   const [activeNav, setActiveNav] = useState("home");
   const [history, setHistory] = useState(loadHistory);
-
   const dragStartY = useRef(null);
   const didDrag = useRef(false);
 
@@ -151,7 +162,7 @@ const LandingActions = ({
 
     if (item.id === "home") {
       setActiveNav("home");
-      navigate("/land");
+      navigate("/landing");
     }
 
     if (item.id === "message") {
@@ -268,8 +279,6 @@ const LandingActions = ({
         ))}
       </div>
 
-      {/* Search bar */}
-      <SearchBar />
       <SideNavbar />
     </div>
   );

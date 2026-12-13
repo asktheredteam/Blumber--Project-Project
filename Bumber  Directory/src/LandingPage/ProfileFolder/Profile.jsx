@@ -1,93 +1,33 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { createPortal } from "react-dom";
+import { useProfile } from "./ProfileContext";
 import "./Profile.css";
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+function Profile({ isOpen, onClose, onEdit }) {
+  const { profile, isProfileLoading, profileError } = useProfile();
 
-function Profile({ isOpen, onClose, onProfileLoaded, onEdit }) {
-  const [profileData, setProfileData] = useState({});
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
-
+  // Handle Escape without making another API request.
   useEffect(() => {
     if (!isOpen) return;
 
-    const controller = new AbortController();
-
-    const fetchProfile = async () => {
-      const accessToken = localStorage.getItem("accessToken");
-
-      if (!accessToken) {
-        setError("Please log in to view your profile.");
-        setProfileData({});
-        setIsLoading(false);
-        return;
-      }
-
-      setIsLoading(true);
-      setError("");
-
-      try {
-        const response = await fetch(`${API_BASE}/api/profiles/me/`, {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-            "ngrok-skip-browser-warning": "true",
-          },
-          signal: controller.signal,
-        });
-
-        const data = await response.json();
-
-        console.log("Status:", response.status);
-        console.log("Profile data:", data);
-
-        if (!response.ok) {
-          throw new Error(
-            data.detail || data.message || "Unable to load your profile.",
-          );
-        }
-
-        setProfileData(data);
-
-        // Send the profile information to the parent component.
-        onProfileLoaded?.(data);
-      } catch (err) {
-        if (err.name !== "AbortError") {
-          setError(err.message || "Something went wrong.");
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setIsLoading(false);
-        }
-      }
-    };
-
-    fetchProfile();
-
-    // Close the profile drawer when Escape is pressed.
     const handleEscape = (event) => {
       if (event.key === "Escape") onClose();
     };
 
     document.addEventListener("keydown", handleEscape);
 
-    // Clean up when the drawer closes or the effect reruns.
     return () => {
-      controller.abort();
       document.removeEventListener("keydown", handleEscape);
     };
-  }, [isOpen, onClose, onProfileLoaded]);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   const fullName =
-    profileData?.full_name ||
-    profileData?.name ||
-    [profileData?.first_name, profileData?.last_name]
-      .filter(Boolean)
-      .join(" ") ||
-    profileData?.username ||
+    profile?.full_name ||
+    profile?.name ||
+    [profile?.first_name, profile?.last_name].filter(Boolean).join(" ") ||
+    profile?.username ||
     "User Name";
 
   const getInitials = (name) => {
@@ -124,10 +64,12 @@ function Profile({ isOpen, onClose, onProfileLoaded, onEdit }) {
           </button>
         </div>
 
-        {isLoading ? (
+        {isProfileLoading && !profile ? (
           <p>Loading your profile...</p>
-        ) : error ? (
-          <p className="profile-error">{error}</p>
+        ) : profileError && !profile ? (
+          <p className="profile-error">{profileError}</p>
+        ) : !profile ? (
+          <p>Developer LogIn NO information is needed for now</p>
         ) : (
           <>
             <div className="profile-avatar-section">
@@ -146,15 +88,13 @@ function Profile({ isOpen, onClose, onProfileLoaded, onEdit }) {
 
               <div className="profile-info-item">
                 <span>Email Address</span>
-                <strong>{profileData?.email || "Not provided"}</strong>
+                <strong>{profile?.email || "Not provided"}</strong>
               </div>
 
               <div className="profile-info-item">
                 <span>Phone Number</span>
                 <strong>
-                  {profileData?.phone_number ||
-                    profileData?.phone ||
-                    "Not provided"}
+                  {profile?.phone_number || profile?.phone || "Not provided"}
                 </strong>
               </div>
             </div>

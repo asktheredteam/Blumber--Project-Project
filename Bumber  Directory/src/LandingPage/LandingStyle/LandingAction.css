@@ -423,7 +423,7 @@
 }
 
 .nav-icon {
-  font-size: 1.25rem;
+  font-size: 10rem;
 }
 
 .nav-icon-placeholder {
@@ -644,10 +644,10 @@
     font-size: 0.7rem;
   }
   .topbar-avatar {
-    width: 48px;
-    height: 48px;
+    width: 68px;
+    height: 68px;
+    background: rgba(52, 199, 106, 0.35);
     border-radius: 50%;
-    background: var(--brand-soft) center / cover;
   }
   /* Map card */
   .mapdiv {
