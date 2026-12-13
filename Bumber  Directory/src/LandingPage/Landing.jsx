@@ -7,26 +7,26 @@ import logo from "../assets/WhiteLogo.svg";
 import "./LandingStyle/LandingAction.css";
 import dummyProperties from "../data/dummyProperties";
 import { FaBell } from "react-icons/fa";
+import { useProfile } from "./ProfileFolder/ProfileContext.jsx";
 
 function Landing() {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
-
-  // This is where I receive the same information from the Profile Component
-  const [userProfile, setUserProfile] = useState(null);
   const [activeNav, setActiveNav] = useState("home");
   const [searchQuery, setSearchQuery] = useState("");
   const [isExpanded, setIsExpanded] = useState(true);
 
-  // Generate initials only when the backend provides a name.
+  // Get the shared profile information from ProfileContext
+  const { profile } = useProfile();
+
+  // Get the user's name from the backend profile
   const fullName =
-    userProfile?.full_name ||
-    userProfile?.name ||
-    [userProfile?.first_name, userProfile?.last_name]
-      .filter(Boolean)
-      .join(" ") ||
-    userProfile?.username ||
+    profile?.full_name ||
+    profile?.name ||
+    [profile?.first_name, profile?.last_name].filter(Boolean).join(" ") ||
+    profile?.username ||
     "";
 
+  // Generate the user's initials
   const initials = fullName
     .trim()
     .split(/\s+/)
@@ -49,7 +49,9 @@ function Landing() {
   }, []);
 
   const handleSearchTyping = useCallback((hasText) => {
-    if (hasText) setIsExpanded(false);
+    if (hasText) {
+      setIsExpanded(false);
+    }
   }, []);
 
   const togglePanel = useCallback(() => {
@@ -71,66 +73,61 @@ function Landing() {
   }, []);
 
   return (
-    <>
-      <div className="location-card-container">
-        <LocationPermissionCard />
-        <section className="LandingStyle" aria-label="Explore">
-          <div className="brand">
-            <div className="Logo-container">
-              <img src={logo} alt="BisaJo" className="brand-logo" />
-            </div>
+    <div className="location-card-container">
+      <LocationPermissionCard />
+
+      <section className="LandingStyle" aria-label="Explore">
+        <div className="brand">
+          <div className="Logo-container">
+            <img src={logo} alt="BisaJo" className="brand-logo" />
           </div>
+        </div>
 
-          <header className="topbar">
-            <button
-              className="topbar-bell"
-              type="button"
-              aria-label="Notifications"
-            >
-              <FaBell />
-              <span className="badge">2</span>
-            </button>
+        <header className="topbar">
+          <button
+            className="topbar-bell"
+            type="button"
+            aria-label="Notifications"
+          >
+            <FaBell />
+            <span className="badge">2</span>
+          </button>
 
-            <button
-              className="topbar-avatar"
-              type="button"
-              aria-label="Open profile"
-              onClick={handleOpenProfile}
-            >
-              {initials || "My Profile"}
-            </button>
-          </header>
+          <button
+            className="topbar-avatar"
+            type="button"
+            aria-label="Open profile"
+            onClick={handleOpenProfile}
+          >
+            {initials || "My Profile"}
+          </button>
+        </header>
 
-          <Profile
-            isOpen={isProfileOpen}
-            onClose={handleCloseProfile}
-            onProfileLoaded={setUserProfile}
-          />
+        <Profile isOpen={isProfileOpen} onClose={handleCloseProfile} />
 
-          <div className="mapdiv">
-            <PropertyMap properties={dummyProperties} query={searchQuery} />
+        <div className="mapdiv">
+          <PropertyMap properties={dummyProperties} query={searchQuery} />
 
-            <div className="city-card">
-              <strong>Accra</strong>
-              <small>Greater Accra Region</small>
-              <p>Discover your city with BisaJo</p>
-            </div>
+          <div className="city-card">
+            <strong>Accra</strong>
+            <small>Greater Accra Region</small>
+            <p>Discover your city with BisaJo</p>
           </div>
+        </div>
 
-          <LandingActions
-            isExpanded={isExpanded}
-            isProfileOpen={isProfileOpen}
-            activeNav={activeNav}
-            setActiveNav={setActiveNav}
-            onTogglePanel={togglePanel}
-            onSearch={handleSearch}
-            onSearchTyping={handleSearchTyping}
-            onAction={handleAction}
-            onNavigate={handleNavigate}
-          />
-        </section>
-      </div>
-    </>
+        <LandingActions
+          isExpanded={isExpanded}
+          isProfileOpen={isProfileOpen}
+          activeNav={activeNav}
+          setActiveNav={setActiveNav}
+          onTogglePanel={togglePanel}
+          onSearch={handleSearch}
+          onSearchTyping={handleSearchTyping}
+          onAction={handleAction}
+          onNavigate={handleNavigate}
+        />
+      </section>
+    </div>
   );
 }
 

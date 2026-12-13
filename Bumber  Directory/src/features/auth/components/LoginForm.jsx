@@ -8,7 +8,7 @@ import LoadingSpinner from "../../../components/shared/LoadingSpinner.jsx";
 import logoImg from "../../../assets/Applogo.jpeg";
 import "../../../styles/auth/LoginForm.css";
 
-import { useProfile } from "../../../context/ProfileContext.jsx";
+import { useProfile } from "../../../LandingPage/ProfileFolder/ProfileContext.jsx";
 
 const DEV_SESSION_KEY = "ghrems-dev-session";
 
@@ -83,16 +83,20 @@ function LoginForm() {
 
       const data = await response.json();
 
+      // STEP 2: Check whether authentication succeeded
       if (!response.ok) {
         throw new Error(data.error || data.message || "Login failed.");
       }
 
+      // STEP 3: Confirm that Django returned an access token
       if (!data.access) {
         throw new Error("Login succeeded without an access token.");
       }
 
+      // STEP 4: Clear the previous user's profile
       clearProfile();
 
+      // STEP 5: Save the new user's authentication tokens
       localStorage.setItem("accessToken", data.access);
 
       if (data.refresh) {
@@ -101,8 +105,11 @@ function LoginForm() {
         localStorage.removeItem("refreshToken");
       }
 
+      // STEP 6: Fetch the actual user's profile
+      // The result is stored in the shared ProfileContext.
       await loadProfile();
 
+      // STEP 7: Show successful login message
       setError("");
       setSuccess("Login successful! Redirecting...");
 
@@ -120,7 +127,7 @@ function LoginForm() {
       setLoading(false);
     }
   };
-
+  // Keep your existing JSX return below this point.
   return (
     <>
       {loading && (
