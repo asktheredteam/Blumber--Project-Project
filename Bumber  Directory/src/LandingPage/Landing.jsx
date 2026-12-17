@@ -7,14 +7,14 @@ import logo from "../assets/WhiteLogo.svg";
 import "./LandingStyle/LandingAction.css";
 import dummyProperties from "../data/dummyProperties";
 import { FaBell } from "react-icons/fa";
-import { useProfile } from "./ProfileFolder/ProfileContext.jsx";
+import { useProfile } from "../LandingPage/ProfileFolder/ProfileContext.jsx";
 
 function Landing() {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [activeNav, setActiveNav] = useState("home");
   const [searchQuery, setSearchQuery] = useState("");
   const [isExpanded, setIsExpanded] = useState(true);
-
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   // Get the shared profile information from ProfileContext
   const { profile } = useProfile();
 
@@ -125,6 +125,8 @@ function Landing() {
           onSearchTyping={handleSearchTyping}
           onAction={handleAction}
           onNavigate={handleNavigate}
+          isMenuOpen={isMenuOpen}
+          setIsMenuOpen={setIsMenuOpen}
         />
       </section>
     </div>
