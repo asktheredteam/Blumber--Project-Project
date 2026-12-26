@@ -121,7 +121,6 @@ const LandingActions = ({
             onClick={() => handleAction(action)}
           >
             <img src={action.icon} alt="" className="action-image" />
-
             <span className="action-text">
               <span className="action-title">{action.label}</span>
 

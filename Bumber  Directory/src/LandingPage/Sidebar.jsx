@@ -127,7 +127,7 @@ const SideNavbar = ({
               aria-label="Close navigation"
               onClick={closeMenu}
             >
-              ×
+              ｘ
             </button>
           </div>
 
